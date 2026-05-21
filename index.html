@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3D Cinematic Carousel</title>
+    <!-- Link to the main stylesheet -->
+    <link rel="stylesheet" href="style.css?v=3">
+</head>
+<body>
+
+    <!-- Background Gradient Layers -->
+    <div class="navbar-bg-gradient"></div>
+    <div class="bottom-bg-gradient"></div>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-logo">WEBKEFAH</div>
+        <ul class="nav-links">
+            <li><a href="#" >Explore</a></li>
+            <li><a href="#">Learn</a></li>
+            <li><a href="#">Build</a></li>
+            <li><a href="#">Bridge</a></li>
+        </ul>
+        <div class="nav-actions">
+            <!-- Navigation actions (e.g., buttons, user profile) can be added here -->
+        </div>
+    </nav>
+
+    <!-- Main Container for the 3D WebGL Canvas (Three.js) -->
+    <div id="photo3d"></div>
+
+    <!-- Carousel Navigation Controls -->
+    <div class="carousel-controls">
+        <!-- Previous Slide Button with SVG Effects -->
+        <button id="prevBtn" class="control-btn" aria-label="Previous">
+            <svg class="btn-svg" viewBox="0 0 96 96" width="96" height="96">
+                <defs>
+                    <!-- Gradient definitions for button styling -->
+                    <linearGradient id="btn-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#ffffff" stop-opacity="0.6"/>
+                        <stop offset="100%" stop-color="#ffffff" stop-opacity="0.1"/>
+                    </linearGradient>
+                    <radialGradient id="btn-rgradient" cx="50%" cy="50%" r="50%">
+                        <stop offset="0%" stop-color="#0066ff" stop-opacity="0.65"/>
+                        <stop offset="100%" stop-color="#0066ff" stop-opacity="0"/>
+                    </radialGradient>
+                    <!-- Filter definitions for blur and shadow effects -->
+                    <filter id="btn-blur" x="-30%" y="-30%" width="160%" height="160%">
+                        <feGaussianBlur stdDeviation="5" />
+                    </filter>
+                    <filter id="btn-shadow" x="-30%" y="-30%" width="160%" height="160%">
+                        <feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#0066ff" flood-opacity="0.5"/>
+                    </filter>
+                </defs>
+                <!-- SVG Circles creating the button's layered visual effect -->
+                <circle cx="48" cy="48" r="32" stroke="url(#btn-gradient)" stroke-width="1.5" stroke-opacity="0.5" fill="none"></circle>
+                <circle class="echo-border echo-1" cx="48" cy="48" r="47" stroke="url(#btn-gradient)" stroke-width="1.5" fill="none" opacity="0.08"></circle>
+                <circle class="echo-border echo-2" cx="48" cy="48" r="40" stroke="url(#btn-gradient)" stroke-width="1.5" fill="none" opacity="0.25"></circle>
+                <circle class="border" cx="48" cy="48" r="32" stroke="url(#btn-gradient)" stroke-width="1.5" stroke-opacity="0.8" fill="none"></circle>
+                <circle class="hover-effect" cx="48" cy="48" r="32" stroke="url(#btn-gradient)" stroke-width="3" fill="url(#btn-rgradient)" filter="url(#btn-shadow)"></circle>
+                <circle class="hover-border" cx="48" cy="48" r="32" stroke="url(#btn-gradient)" stroke-width="3" fill="none" filter="url(#btn-blur)"></circle>
+                <circle class="hover-border-effect" cx="48" cy="48" r="32" stroke="white" stroke-width="2" fill="none"></circle>
+            </svg>
+            <span class="btn-arrow">&larr;</span>
+        </button>
+
+        <!-- Next Slide Button with SVG Effects -->
+        <button id="nextBtn" class="control-btn" aria-label="Next">
+            <svg class="btn-svg" viewBox="0 0 96 96" width="96" height="96">
+                <!-- Reuses the gradients and filters defined in the Previous button's <defs> -->
+                <circle cx="48" cy="48" r="32" stroke="url(#btn-gradient)" stroke-width="1.5" stroke-opacity="0.5" fill="none"></circle>
+                <circle class="echo-border echo-1" cx="48" cy="48" r="47" stroke="url(#btn-gradient)" stroke-width="1.5" fill="none" opacity="0.08"></circle>
+                <circle class="echo-border echo-2" cx="48" cy="48" r="40" stroke="url(#btn-gradient)" stroke-width="1.5" fill="none" opacity="0.25"></circle>
+                <circle class="border" cx="48" cy="48" r="32" stroke="url(#btn-gradient)" stroke-width="1.5" stroke-opacity="0.8" fill="none"></circle>
+                <circle class="hover-effect" cx="48" cy="48" r="32" stroke="url(#btn-gradient)" stroke-width="3" fill="url(#btn-rgradient)" filter="url(#btn-shadow)"></circle>
+                <circle class="hover-border" cx="48" cy="48" r="32" stroke="url(#btn-gradient)" stroke-width="3" fill="none" filter="url(#btn-blur)"></circle>
+                <circle class="hover-border-effect" cx="48" cy="48" r="32" stroke="white" stroke-width="2" fill="none"></circle>
+            </svg>
+            <span class="btn-arrow">&rarr;</span>
+        </button>
+    </div>
+
+    <!-- Dynamic Game Information Section (Updated by JavaScript) -->
+    <div class="game-info-container">
+        <!-- Game Category and Status Tags -->
+        <div class="game-tag">
+            <svg class="fire-icon" viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
+                <path d="M17.66 11.2C17.43 10.9 17.15 10.64 16.89 10.38C16.22 9.7 15.46 9.02 15.09 8.14C14.7 7.21 14.79 6.22 14.77 5.24C14.75 4.58 14.6 3.9 14.22 3.36C13.91 2.92 13.43 2.59 12.92 2.41C12.44 2.24 11.91 2.27 11.45 2.5C11.08 2.68 10.76 2.97 10.5 3.31C9.69 4.39 9.54 5.86 9.88 7.18C9.96 7.49 10.08 7.8 10.22 8.09C10.29 8.24 10.26 8.41 10.14 8.52C10.02 8.63 9.84 8.65 9.7 8.57C9.28 8.35 8.87 8.09 8.51 7.78C8.11 7.44 7.77 7.04 7.51 6.57C7.39 6.36 7.15 6.25 6.92 6.3C6.69 6.35 6.52 6.53 6.49 6.76C6.27 8.2 6.52 9.71 7.21 11.04C7.24 11.1 7.26 11.16 7.29 11.23C6.39 10.65 5.31 10.28 4.23 10.45C3.12 10.63 2.16 11.43 1.76 12.48C1.35 13.56 1.48 14.81 2.09 15.82C3.33 17.88 5.62 19.14 8.02 19.34C8.42 19.37 8.83 19.38 9.24 19.35C9.39 19.34 9.54 19.43 9.6 19.58C9.72 19.89 9.61 20.24 9.35 20.45C8.36 21.23 7.07 21.6 5.82 21.48C5.58 21.46 5.37 21.6 5.3 21.83C5.23 22.06 5.33 22.3 5.54 22.42C7.39 23.46 9.68 23.6 11.69 22.86C14.07 21.99 15.91 19.98 16.51 17.51C17.11 15.01 16.57 12.41 15.01 10.36C14.88 10.19 14.89 9.95 15.03 9.8C15.17 9.65 15.41 9.64 15.54 9.78C16.32 10.61 17.06 11.48 17.72 12.42C17.85 12.61 18.11 12.67 18.31 12.56C18.52 12.45 18.61 12.21 18.53 11.99C18.35 11.47 18.06 10.99 17.72 10.57" />
+            </svg>
+            <span class="game-pill">Games</span>
+            <span class="game-hot">HOT</span>
+        </div>
+        
+        <!-- Game Title -->
+        <div class="game-title-wrapper">
+            <h2 id="gameTitle" class="game-title">APE CHURCH</h2>
+        </div>
+        
+        <!-- Game Description -->
+        <div class="game-desc-wrapper">
+            <p id="gameDesc" class="game-desc">MULTIPLAYER ACTION ADVENTURE</p>
+        </div>
+        
+        <!-- Launch Button -->
+        <button class="btn-launch">
+            LAUNCH
+            <svg class="launch-arrow" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+        </button>
+    </div>
+
+    <!-- Thumbnail Navigation Section -->
+    <div class="thumbnails-wrapper">
+        <!-- Section Title -->
+        <div class="see-all-text">SEE ALL APPS</div>
+        <!-- Container for dynamically generated thumbnail images -->
+        <div class="thumbnails-container" id="thumbnailsContainer">
+            <!-- Thumbnails will be generated dynamically by JavaScript here -->
+        </div>
+    </div>
+
+    <!-- Spacer for smooth scrolling mechanics (Lenis) -->
+    <div class="scroll-spacer"></div>
+
+    <!-- External Libraries -->
+    <!-- Three.js for 3D rendering -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <!-- Lenis for smooth scroll effects -->
+    <script src="https://cdn.jsdelivr.net/gh/darkroomengineering/lenis@1.0.0/bundled/lenis.min.js"></script>
+    
+    <!-- Main Application Logic -->
+    <script src="script.js?v=3"></script>
+</body>
+</html>

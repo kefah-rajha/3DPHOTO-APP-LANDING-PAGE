@@ -1,0 +1,451 @@
+/* =========================================
+   Global Variables & Root Configuration
+   ========================================= */
+:root {
+    /* Base glow color variable, can be manipulated by JavaScript */
+    --bg-glow: #ffffff;
+}
+
+/* =========================================
+   CSS Reset & Base Styles
+   ========================================= */
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html, body {
+    /* Full viewport height and fixed gradient background */
+    min-height: 100vh;
+    background-image: radial-gradient(circle at 50% 50%, var(--bg-glow) 0%, #949494 100%);
+    background-attachment: fixed;
+    
+    color: #ffffff;
+    font-family: 'Blinker', sans-serif;
+    overflow-x: hidden;
+    width: 100%;
+}
+
+/* =========================================
+   Smooth Scrolling (Lenis Library Support)
+   ========================================= */
+.lenis-smooth {
+    scroll-behavior: auto !important;
+}
+.lenis-smooth [data-lenis-prevent] {
+    overflow: clip;
+}
+
+/* =========================================
+   Background Gradient Layers
+   ========================================= */
+
+/* Top gradient layer behind the navigation bar */
+.navbar-bg-gradient {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 180px; /* Extends below the navbar for a smooth fade */
+    background: linear-gradient(to bottom, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.5) 50%, rgba(0, 0, 0, 0) 100%);
+    z-index: 99; /* Behind navbar (100) and above canvas (1) */
+    pointer-events: none; /* Allows clicks to pass through to elements underneath */
+}
+
+/* Bottom gradient layer behind game info and thumbnails */
+.bottom-bg-gradient {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 200px; /* Covers the bottom area */
+    background: linear-gradient(to top, rgba(48, 48, 48, 0.25) 0%, rgba(92, 92, 92, 0.1) 60%, rgba(0, 0, 0, 0) 100%);
+    z-index: 99;
+    pointer-events: none;
+}
+
+/* =========================================
+   Navigation Bar (Navbar)
+   ========================================= */
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 25px 50px;
+    z-index: 100;
+    background: transparent;
+    pointer-events: auto;
+    border-bottom: 1px solid #ffffff;
+}
+
+/* Navbar Logo */
+.nav-logo {
+    font-size: 26px;
+    font-weight: 900;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    border: 3px solid #ffffff; /* Thick border around the logo */
+    padding: 6px 16px;         /* Padding inside the border */
+    display: inline-block;     /* Ensures proper box sizing and padding behavior */
+}
+
+/* Navigation Links Container */
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 40px;
+}
+
+/* Individual Navigation Links */
+.nav-links a {
+    color: #888888;
+    text-decoration: none;
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: 0px;
+    transition: color 0.3s ease;
+    text-transform: uppercase;
+}
+
+/* Hover and Active states for links */
+.nav-links a:hover, .nav-links a.active {
+    color: #ffffff;
+}
+
+/* =========================================
+   3D Canvas Container (Three.js)
+   ========================================= */
+#photo3d {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 1; /* Lowest z-index to stay in the background */
+    pointer-events: none; /* Prevents interference with UI clicks */
+    background: transparent;
+    background-repeat: repeat;
+}
+
+/* Spacer div to enable scrolling mechanics for Lenis */
+.scroll-spacer {
+    height: 300vh; /* Creates enough scrollable space */
+    width: 100%;
+    position: absolute;
+    top: 0;
+    z-index: 0;
+    pointer-events: none;
+}
+
+/* =========================================
+   Carousel Controls (Next/Prev Buttons)
+   ========================================= */
+.carousel-controls {
+    position: fixed;
+    top: 50%;
+    right: 29px; /* Aligned with the header padding */
+    transform: translateY(-50%);
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    z-index: 100;
+}
+
+/* Base button styling */
+.control-btn {
+    position: relative;
+    width: 96px;
+    height: 96px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    outline: none;
+    -webkit-tap-highlight-color: transparent;
+}
+
+/* SVG container for button layers */
+.btn-svg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+/* Arrow icon inside the button */
+.btn-arrow {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: #ffffff;
+    font-size: 22px;
+    font-weight: 300;
+    pointer-events: none;
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), color 0.3s ease;
+    z-index: 2;
+}
+
+/* Hover effect transitions for button layers */
+.control-btn .hover-effect,
+.control-btn .hover-border,
+.control-btn .hover-border-effect {
+    opacity: 0;
+    transition: opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    transform-origin: center;
+}
+
+/* Echo border expanding effect */
+.control-btn .echo-border {
+    transform-origin: center;
+    transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.5s ease;
+}
+
+/* Activate hover effects on mouse over */
+.control-btn:hover .hover-effect,
+.control-btn:hover .hover-border,
+.control-btn:hover .hover-border-effect {
+    opacity: 1;
+}
+
+.control-btn:hover .echo-1 {
+    transform: scale(1.04);
+    opacity: 0.14;
+}
+
+.control-btn:hover .echo-2 {
+    transform: scale(1.06);
+    opacity: 0.35;
+}
+
+/* Arrow animations on button hover */
+#prevBtn:hover .btn-arrow {
+    transform: translate(-65%, -50%) scale(1.05);
+}
+
+#nextBtn:hover .btn-arrow {
+    transform: translate(-35%, -50%) scale(1.05);
+}
+
+/* =========================================
+   Game Information Section (Bottom Left)
+   ========================================= */
+.game-info-container {
+    position: fixed;
+    bottom: 50px;
+    left: 80px; 
+    z-index: 100;
+    pointer-events: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    align-items: flex-start;
+    max-width: 520px;
+    text-shadow: 0 2px 10px rgba(0,0,0,0.5);
+    direction: ltr; /* Ensure Left-to-Right layout */
+}
+
+/* Game category and status tags wrapper */
+.game-tag {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    user-select: none;
+}
+
+/* Fire icon styling */
+.fire-icon {
+    color: #ff4500;
+    filter: drop-shadow(0 0 8px rgba(255, 69, 0, 0.7));
+}
+
+/* Category pill badge */
+.game-pill {
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 12px;
+    padding: 4px 14px;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    color: #ffffff;
+    text-transform: uppercase;
+}
+
+/* Hot status text */
+.game-hot {
+    font-size: 14px;
+    font-weight: 900;
+    color: #ff4500;
+    letter-spacing: 1px;
+}
+
+/* Game title animation wrapper (Slide-up effect) */
+.game-title-wrapper {
+    overflow: hidden;
+    height: 82px;
+}
+
+/* Game title text */
+.game-title {
+    font-size: 72px;
+    font-weight: 900;
+    text-transform: uppercase;
+    line-height: 1.0;
+    margin: 0;
+    letter-spacing: -2px;
+    color: #ffffff;
+    transform: translateY(100%); /* Initially hidden below */
+    transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Active state for game title (Slides up into view) */
+.game-title.active {
+    transform: translateY(0);
+    color: #ffffff;
+}
+
+/* Game description animation wrapper */
+.game-desc-wrapper {
+    overflow: hidden;
+    height: 26px;
+}
+
+/* Game description text */
+.game-desc {
+    font-size: 17px;
+    font-weight: 200;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: #ffffff;
+    margin: 0;
+    transform: translateY(100%);
+    transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1) 0.08s; /* Slight delay for staggered effect */
+}
+
+/* Active state for game description */
+.game-desc.active {
+    transform: translateY(0);
+}
+
+/* =========================================
+   Launch Button
+   ========================================= */
+.btn-launch {
+    background: #ffffff;
+    color: #020202;
+    border: none;
+    border-radius: 50px; /* Capsule shape */
+    padding: 16px 42px;
+    font-size: 16px;
+    font-weight: 900;
+    letter-spacing: 2px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 5px;
+    transition: background 0.3s cubic-bezier(0.16, 1, 0.3, 1), 
+                color 0.3s cubic-bezier(0.16, 1, 0.3, 1), 
+                box-shadow 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+                transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    box-shadow: 0 4px 15px rgba(255, 255, 255, 0.1);
+}
+
+/* Launch button hover effects */
+.btn-launch:hover {
+    background: #0066ff; /* Matches the glowing blue theme */
+    color: #ffffff;
+    box-shadow: 0 5px 25px rgba(0, 102, 255, 0.45);
+    transform: translateY(-3px);
+}
+
+.btn-launch:active {
+    transform: translateY(-1px);
+}
+
+/* Arrow inside launch button */
+.launch-arrow {
+    transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.btn-launch:hover .launch-arrow {
+    transform: translateX(4px);
+}
+
+/* =========================================
+   Thumbnails Navigation (Bottom Right)
+   ========================================= */
+.thumbnails-wrapper {
+    position: fixed;
+    bottom: 50px;
+    right: 50px; /* Positioned opposite to game info */
+    z-index: 100;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    align-items: flex-end; /* Align to the right */
+    direction: ltr;
+}
+
+/* "See All Apps" text */
+.see-all-text {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: #ffffff;
+    opacity: 0.6;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: opacity 0.3s ease;
+}
+
+.see-all-text:hover {
+    opacity: 1;
+}
+
+/* Container for all thumbnail images */
+.thumbnails-container {
+    display: flex;
+    gap: 15px;
+}
+
+/* Individual thumbnail styling */
+.thumbnail {
+    width: 60px;
+    height: 40px;
+    border-radius: 6px;
+    cursor: pointer;
+    background-size: cover;
+    background-position: center;
+    border: 2px solid transparent; /* Default transparent border */
+    opacity: 0.4;
+    transition: opacity 0.3s cubic-bezier(0.16, 1, 0.3, 1), 
+                border-color 0.3s cubic-bezier(0.16, 1, 0.3, 1), 
+                transform 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+                box-shadow 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Thumbnail hover effects */
+.thumbnail:hover {
+    opacity: 0.8;
+    transform: translateY(-2px);
+}
+
+/* Active selected thumbnail styling (Glowing white border) */
+.thumbnail.active {
+    opacity: 1;
+    border-color: #ffffff;
+    box-shadow: 0 0 12px rgba(255, 255, 255, 0.8), 0 0 20px rgba(255, 255, 255, 0.4);
+    transform: translateY(-3px);
+}
