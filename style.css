@@ -27,15 +27,6 @@ html, body {
     width: 100%;
 }
 
-/* =========================================
-   Smooth Scrolling (Lenis Library Support)
-   ========================================= */
-.lenis-smooth {
-    scroll-behavior: auto !important;
-}
-.lenis-smooth [data-lenis-prevent] {
-    overflow: clip;
-}
 
 /* =========================================
    Background Gradient Layers
@@ -133,14 +124,7 @@ html, body {
 }
 
 /* Spacer div to enable scrolling mechanics for Lenis */
-.scroll-spacer {
-    height: 300vh; /* Creates enough scrollable space */
-    width: 100%;
-    position: absolute;
-    top: 0;
-    z-index: 0;
-    pointer-events: none;
-}
+
 
 /* =========================================
    Carousel Controls (Next/Prev Buttons)

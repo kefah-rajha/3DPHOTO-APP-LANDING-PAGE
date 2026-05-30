@@ -91,7 +91,7 @@ const CONFIG = {
 // 3. Application Data (Images & Content)
 // ==========================================
 const myImages = [
-    { id: 1, url: "https://drive.google.com/file/d/1yyVBkVkNPuv4JHHnRsnA6_F4vvMa763u/view", title: "ApeChurch", desc: "Action RPG & Strategy Adventure" },
+    { id: 1, url: "1.png", title: "ApeChurch", desc: "Action RPG & Strategy Adventure" },
     { id: 2, url: "2.jpeg", title: "Ape City", desc: "Sandbox World Builder Simulation" },
     { id: 3, url: "3.png", title: "Ape Arena", desc: "High Stakes Multiplayer Combat" },
     { id: 4, url: "4.jpeg", title: "Ape Voyage", desc: "Cooperative Open World Survival" },
